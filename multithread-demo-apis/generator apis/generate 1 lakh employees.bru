@@ -1,0 +1,15 @@
+meta {
+  name: generate 1 lakh employees
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:9010/api/employees/export?count=100000
+  body: none
+  auth: none
+}
+
+params:query {
+  count: 100000
+}

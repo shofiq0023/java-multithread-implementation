@@ -1,0 +1,20 @@
+meta {
+  name: upload with normal-threads
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:9010/api/employees/bulk-upload/normal-threads
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  file: @file(D:\practice\java-multithread-implementation\employees-excels\employees_8_lakh.xlsx)
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
