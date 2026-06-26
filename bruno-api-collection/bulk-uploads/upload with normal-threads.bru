@@ -7,14 +7,9 @@ meta {
 post {
   url: http://localhost:9010/api/employees/bulk-upload/normal-threads
   body: multipartForm
-  auth: inherit
+  auth: none
 }
 
 body:multipart-form {
-  file: @file(D:\practice\java-multithread-implementation\employees-excels\employees_8_lakh.xlsx)
-}
-
-settings {
-  encodeUrl: true
-  timeout: 0
+  file: @file(E:\Java Projects\java-multithread-implementation\employees-excels\employees_1_mil.xlsx)
 }

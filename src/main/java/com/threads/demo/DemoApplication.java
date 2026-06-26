@@ -8,7 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class DemoApplication {
 
 	public static void main(String[] args) {
-		IOUtils.setByteArrayMaxOverride(200_000_000);
+		IOUtils.setByteArrayMaxOverride(300_000_000);
 		SpringApplication.run(DemoApplication.class, args);
 	}
 }
