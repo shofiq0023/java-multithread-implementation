@@ -1,13 +1,11 @@
 package com.threads.demo.service;
 
-import com.threads.demo.entity.Employee;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -15,6 +13,7 @@ public class EmployeeBulkUploadService {
 
     private final ExcelReaderService excelReaderService;
     private final RawThreadService rawThreadService;
+    private final TaskPoolService taskPoolService;
 
     private boolean invalidFile(MultipartFile file) {
         if (file.isEmpty()) {
@@ -29,6 +28,14 @@ public class EmployeeBulkUploadService {
         if (invalidFile(file)) return ResponseEntity.badRequest().body("Invalid file");
 
         rawThreadService.processWithRawThread(file);
+
+        return ResponseEntity.ok("The employees information are being processed!");
+    }
+
+    public ResponseEntity<String> processEmployeeWithTaskPoolExecutor(MultipartFile file) throws IOException {
+        if (invalidFile(file)) return ResponseEntity.badRequest().body("Invalid file");
+
+        taskPoolService.processWithTaskPoolExecutor(file);
 
         return ResponseEntity.ok("The employees information are being processed!");
     }

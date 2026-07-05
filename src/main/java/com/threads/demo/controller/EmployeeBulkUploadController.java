@@ -24,6 +24,12 @@ public class EmployeeBulkUploadController {
         return service.processEmployeeWithNormalThreads(file);
     }
 
+    // Task-pool executor
+    @PostMapping("/task-exec")
+    public ResponseEntity<String> processEmployeeWithTaskPoolExecutor(@RequestParam("file") MultipartFile file) throws IOException {
+        return service.processEmployeeWithTaskPoolExecutor(file);
+    }
+
     // Async
     @PostMapping("/async")
     public ResponseEntity<String> processEmployeeWithAsyncMethodCall(@RequestParam("file") MultipartFile file) {
